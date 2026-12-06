@@ -48,4 +48,9 @@ def parse_proposal(response) -> dict:
     content = response.choices[0].message.content if response.choices else None
     if not content:
         raise ValueError("The review model did not return a completed JSON proposal.")
-    return validate_proposal(json.loads(content), require_fields=True)
+    # ilmu-glm-5.3 sometimes ignores JSON mode and adds a ```json fence or trailing prose; read the first object.
+    start = content.find("{")
+    if start == -1:
+        raise json.JSONDecodeError("No JSON object in model output", content, 0)
+    proposal, _ = json.JSONDecoder().raw_decode(content, start)
+    return validate_proposal(proposal, require_fields=True)

@@ -1,10 +1,11 @@
 import json
 import unittest
+from types import SimpleNamespace
 
 import httpx
 from openai import OpenAI
 
-from backend.ilmu_review import IlmuReviewModel
+from backend.ilmu_review import IlmuReviewModel, parse_proposal
 
 
 class IlmuReviewModelTests(unittest.TestCase):
@@ -24,6 +25,20 @@ class IlmuReviewModelTests(unittest.TestCase):
             model = IlmuReviewModel("fixture-model", client=OpenAI(api_key="fixture", http_client=http))
             proposal = model("review prompt", {"day": "2026-12-01", "sku": "A"})
         self.assertEqual(proposal, {"records": [], "cited_records": [], "question": None})
+
+    def test_proposal_parsed_despite_fence_and_trailing_prose(self):
+        # Captured shapes from ilmu-glm-5.3, which does not always honour JSON mode.
+        proposal = {"records": [], "cited_records": [], "question": None}
+        for content in ['```json\n{\n  "records": [],\n  "cited_records": [],\n  "question": null\n}\n```\n\nThe day sold out.',
+                        json.dumps(proposal) + "\n\nThe only visible day sold out, so demand is a lower bound."]:
+            message = SimpleNamespace(content=content)
+            response = SimpleNamespace(choices=[SimpleNamespace(message=message)])
+            self.assertEqual(parse_proposal(response), proposal)
+
+    def test_content_without_json_object_raises_decode_error(self):
+        response = SimpleNamespace(choices=[SimpleNamespace(message=SimpleNamespace(content="No proposal today."))])
+        with self.assertRaises(json.JSONDecodeError):
+            parse_proposal(response)
 
     def test_empty_content_raises_value_error(self):
         def respond(request):
