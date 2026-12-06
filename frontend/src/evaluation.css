@@ -5,7 +5,7 @@
 .evaluation p, .score-metrics dt { font-size: .92rem; color: #526678; }
 .score-actions { gap: .5rem; }
 .score-actions button { cursor: pointer; border: 1px solid #b7c4d1; border-radius: .4rem; padding: .55rem .8rem; }
-.score-actions button:first-child { background: #30399a; color: white; }
+.score-actions button:first-child { background: var(--blue); color: white; }
 .score-actions button:disabled { opacity: .55; cursor: wait; }
 .score-summary { background: #203349; color: white; padding: 1.4rem; border-radius: .65rem; justify-content: space-between; }
 .score-summary h2 { font-size: .85rem; color: #d5dfe9; }
@@ -66,3 +66,4 @@
 .order-export { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 12px; }
 .order-export small { flex: 1 1 220px; color: #526678; font-size: .8rem; }
 .order-export button { white-space: nowrap; }
+.order-export a { color: var(--blue); }

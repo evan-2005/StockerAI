@@ -37,15 +37,15 @@ nav a {
   flex: 1; align-content: center; text-align: center; color: #62666e;
   border: 0; border-radius: 8px; padding: 6px; font-size: 14px; font-weight: 700;
 }
-nav a[aria-current], .shop.active { color: #155fce; background: var(--tint); }
+nav a[aria-current], .shop.active { color: var(--blue); background: var(--tint); }
 h1, .merchant h1 { font-size: clamp(2rem, 4vw, 3rem); letter-spacing: -.045em; }
 .eyebrow, .merchant a, .policy-note a, .metrics > div:first-child strong,
-.shop.active small { color: #165dbf; }
+.shop.active small { color: var(--blue); }
 .primary, .action, .control button, .settings-actions button {
   font-size: 14px; font-weight: 700; line-height: 1.5;
   padding: 12px 24px; border: 2px solid var(--blue); border-radius: 12px;
 }
-.control button, .settings-actions button { color: #165dbf; background: white; }
+.control button, .settings-actions button { color: var(--blue); background: white; }
 button.primary, .control .primary, .settings-actions .primary, .action {
   color: white; background: var(--blue);
 }
@@ -62,7 +62,7 @@ select, .merchant input:not([type=checkbox]):not([type=radio]) {
   background: #edf6ff; border-color: #c3dfff;
 }
 .trading { color: var(--ink); background: white; border: 1px solid var(--line); }
-.trading .eyebrow, .tradegrid .event { color: #165dbf; }
+.trading .eyebrow, .tradegrid .event { color: var(--blue); }
 .tradegrid article, thead, .panel svg { background: #f7f9fc; }
 .tradegrid article, td, th, .merchant section, .merchant dl div { border-color: var(--line); }
 .tradegrid small { color: #62666e; }
@@ -163,7 +163,7 @@ select:disabled { cursor: default; opacity: .65; }
 .rail .brand { color: var(--ink); text-decoration: none; font-size: 22px; letter-spacing: -.05em; padding: 30px 22px; }
 .rail nav { display: grid; padding: 12px; gap: 5px; }
 .rail nav a { display: flex; align-items: center; gap: 12px; min-height: 46px; padding: 10px 12px; text-align: left; color: #506074; }
-.rail nav a[aria-current] { background: #edf0fc; color: #30399a; }
+.rail nav a[aria-current] { background: #edf0fc; color: var(--blue); }
 .rail nav a:hover { background: #f2f4f7; }
 .rail nav img { width: 20px; height: 20px; object-fit: contain; }
 .rail-footer { margin: auto 20px 20px; padding-top: 14px; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
@@ -175,7 +175,7 @@ select:disabled { cursor: default; opacity: .65; }
 .workspace select, .workspace .merchant input:not([type=checkbox]):not([type=radio]) { height:42px; border:1px solid #c3ccd6; border-radius:6px; }
 .workspace button:not(:disabled):hover { border-color:#586895; }
 .workspace .control button,.workspace .settings-actions button { border:1px solid #bfcad7; border-radius:6px; padding:10px 16px; color:#293c50; }
-.workspace button.primary { background:#30399a; border-color:#30399a; color:white; }
+.workspace button.primary { background:var(--blue); border-color:var(--blue); color:white; }
 .workspace .panel,.workspace .policy-panel,.workspace .trading,.workspace .merchant aside { border-radius:10px; border-color:var(--line); }
 .kpi-strip { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:12px; margin:0 0 20px; }
 .kpi-strip > div { background:white; padding:16px 18px; border:1px solid var(--line); border-radius:10px; }

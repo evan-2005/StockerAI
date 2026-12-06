@@ -1,4 +1,4 @@
-# ILMU AI Hackathon
+# Stocker
 
 [Open the Stocker inventory simulator](https://stockerai-demo.lovableopossum5.chatgpt.site) or read the [seller scenarios and policy integration guide](scenarios/SELLER-SIMULATOR.md).
 

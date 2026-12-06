@@ -7,6 +7,7 @@ import InventoryAgent from './InventoryAgent';
 import {AgentActivity, learning, orderTitle, reviewIndex, shortDate} from './WeekActivity';
 import './supplierWeek.css';
 
+const PLAY_STEP_MS = 700; // ~21s for the 30-day replay
 const money = value => 'RM' + Number(value).toLocaleString('en-MY', {minimumFractionDigits:2, maximumFractionDigits:2});
 function PolicyPane({days, week, index, agent = false, logLink}) {
   const day = days[index];
@@ -121,7 +122,7 @@ function ComparisonWeek({shop,params,pattern,patterns,onConfigure}) {
       const next = index + 1;
       selectDay(next);
       if (next === lastDay) setPlaying(false);
-    }, 2300);
+    }, PLAY_STEP_MS);
     return () => clearTimeout(timer);
   }, [playing,index,pattern.id,shop]);
   function play() {

@@ -1,7 +1,7 @@
 .quick-guide { margin: -4px 0 20px; }
 .quick-guide > p { max-width: 72ch; margin: 0 0 6px; color: #435367; }
 .quick-guide details { padding: 0; }
-.quick-guide summary { width: fit-content; font-size: .9rem; color: #30399a; }
+.quick-guide summary { width: fit-content; font-size: .9rem; color: var(--blue); }
 .quick-guide dl { max-width: 74ch; padding: 14px 18px; margin: 8px 0 0; background: white; border-left: 2px solid #b6c4d0; }
 .quick-guide dt { font-weight: 650; }
 .quick-guide dd { margin: 2px 0 12px; color: #435367; }
