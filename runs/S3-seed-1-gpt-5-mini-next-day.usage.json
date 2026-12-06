@@ -1,0 +1,21 @@
+{
+  "scenario": "S3-campaign-transfer",
+  "seed": 1,
+  "delivery_timing": "next-day",
+  "model": "gpt-5-mini-2025-08-07",
+  "reasoning_effort": "minimal",
+  "service_tier": "default",
+  "api_calls": 1432,
+  "phases": {
+    "review": 1122,
+    "seller_answer": 11,
+    "supplier_response": 299
+  },
+  "input_tokens": 8522962,
+  "cached_input_tokens": 0,
+  "output_tokens": 63344,
+  "estimated_usd": "2.2574285",
+  "budget_usd": 10,
+  "pricing_source": "https://developers.openai.com/api/docs/models/gpt-5-mini",
+  "bundle_sha256": "70601dc7ee77602589b85f6709c965d0204b24cac336c316f4d575509cdff27c"
+}

@@ -1,0 +1,15 @@
+{
+  "scenario_id": "test-6",
+  "arm": "context",
+  "seed": 1,
+  "days": [
+    {"date": "2026-06-01", "total_orders": 2, "non_fulfilled_orders": 1, "restock_orders": 1, "closing_stock_units": 5, "lost_units_by_sku": {"C": 1}, "listing_downtime_minutes": 120},
+    {"date": "2026-06-02", "total_orders": 2, "non_fulfilled_orders": 0, "restock_orders": 0, "closing_stock_units": 5, "lost_units_by_sku": {}, "listing_downtime_minutes": 0},
+    {"date": "2026-06-03", "total_orders": 2, "non_fulfilled_orders": 0, "restock_orders": 0, "closing_stock_units": 5, "lost_units_by_sku": {}, "listing_downtime_minutes": 0},
+    {"date": "2026-06-04", "total_orders": 1, "non_fulfilled_orders": 0, "restock_orders": 0, "closing_stock_units": 5, "lost_units_by_sku": {}, "listing_downtime_minutes": 0},
+    {"date": "2026-06-05", "total_orders": 1, "non_fulfilled_orders": 0, "restock_orders": 0, "closing_stock_units": 5, "lost_units_by_sku": {}, "listing_downtime_minutes": 0},
+    {"date": "2026-06-06", "total_orders": 1, "non_fulfilled_orders": 0, "restock_orders": 0, "closing_stock_units": 5, "lost_units_by_sku": {}, "listing_downtime_minutes": 0},
+    {"date": "2026-06-07", "total_orders": 1, "non_fulfilled_orders": 0, "restock_orders": 0, "closing_stock_units": 5, "lost_units_by_sku": {}, "listing_downtime_minutes": 0},
+    {"date": "2026-06-08", "total_orders": 2, "non_fulfilled_orders": 0, "restock_orders": 0, "closing_stock_units": 5, "lost_units_by_sku": {}, "listing_downtime_minutes": 0}
+  ]
+}

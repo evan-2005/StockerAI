@@ -1,0 +1,21 @@
+Slide 1 | Stocker: when should a seller reorder?
+A seller can see sales, stock on hand and confirmed deliveries. A sold-out listing hides some demand. Stocker replays those decisions so the seller can inspect what the policy knew and what it ordered.
+
+Slide 2 | The replay desk
+Three Malaysian seller scenarios cover steady demand, a campaign and a demand shift. Pick a seller and seed to compare policies against the same demand. Play by day or week and inspect cost, demand filled and SKU decisions on the selected date.
+
+Slide 3 | How the prediction algorithm makes a decision
+The policy estimates ordinary demand from up to 14 completed days of reliable, available stock. It learns campaign lift from an earlier usable campaign. It asks for missing supplier terms and uses confirmed inbound deliveries, lead time and the supplier cap to size the order.
+
+Slide 4 | One sunscreen order, 2 December 2026
+Seri Studio, campaign scenario, seed 1. SKU C opened with 16 units and had 38 units inbound. Fourteen qualifying days averaged 2.07 units sold per day. The estimated campaign lift was 8x and delivery took 10 days. The policy proposed 2 units against a 40-unit supplier cap. The simulator accepted both.
+Demo cue: open Evaluations > Policy trace. Inspect the evidence for SKU C, then go back to 1 June to see the request for lead time.
+
+Slide 5 | What the checks establish
+The prediction algorithm reproduced all 561 recorded proposals in this run: 187 trading days across three SKUs. This verifies replay consistency. For the same seed, full-run simulated cost was RM8,972.70 for the deterministic policy and RM2,147.05 for an oracle with advance knowledge of demand. The gap shows the cost of uncertainty and leaves room for improvement.
+
+Slide 6 | Audit the orders
+Export daily total and non-fulfilled customer orders to CSV. In the eight-day scoring example, 1 June records 2 customer orders and 1 non-fulfilled order. Missing counts stay blank. In unit-only simulations, the export reports sold and unfilled units separately.
+
+Slide 7 | Connecting a model
+A decision service receives seller-visible observations and returns a proposed quantity per SKU. Stocker applies the seller's order sizing, supplier minimum, caps and daily allowance. The replay shows what was proposed and what entered the delivery schedule. The public demo includes a verified deterministic trace; live model decisions require a configured endpoint.

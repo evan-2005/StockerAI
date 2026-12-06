@@ -1,0 +1,147 @@
+.workspace.market-workspace {
+  --ink:#242d2b; --muted:#596760; --line:#dadfd8; --blue:#114d37; --accent:#11503b;
+  --page-width:1240px; --gutter:clamp(16px,4vw,50px); --page-top:28px; --panel-inset:20px;
+  --page-title:clamp(28px,2.8vw,40px); --section-title:19px;
+  display:block; min-height:100vh; background:#f5f6f2; color:var(--ink);
+  font-family:"Segoe UI",Arial,sans-serif; font-variant-numeric:tabular-nums;
+}
+.market-header {display:block; padding:0; background:#155f44; color:white; isolation:isolate;}
+.seller-bar,.market-header .seller-nav,.workspace.market-workspace main {
+  box-sizing:border-box; width:100%; max-width:var(--page-width); margin-inline:auto; padding-inline:var(--gutter);
+}
+.seller-bar {display:flex; align-items:center; gap:17px; height:55px;}
+.market-brand {display:inline-flex; align-items:center; flex-shrink:0; min-height:42px; mix-blend-mode:screen;}
+.market-brand img {display:block; width:144px; height:auto; filter:grayscale(1) contrast(6) invert(1);}
+.seller-bar .centre-label {color:white; font-size:14px; border-left:1px solid #ffffff70; padding-left:17px;}
+.seller-nav-wrap {background:white; border-bottom:1px solid var(--line);}
+.market-header .seller-nav {display:flex; gap:26px; align-items:stretch; background:white; border:0; padding-block:0;}
+.market-header .seller-nav a {flex:none; text-decoration:none; color:#58635b; padding:12px 1px 10px; font-size:14px; font-weight:550; border-radius:0; border:0; border-bottom:3px solid transparent; background:transparent;}
+.market-header .seller-nav a[aria-current="page"],.market-header .seller-nav a:hover {color:#0f4d39; border-bottom-color:#155f44;}
+.market-workspace :focus-visible {outline:3px solid #16638a; outline-offset:2px;}
+.market-brand:focus-visible {outline-color:white; outline-offset:0;}
+.workspace.market-workspace main {margin-block:0; padding-block:var(--page-top) 48px; font-family:inherit; line-height:1.5;}
+.market-workspace :is(button,input,select,textarea) {font-family:inherit; font-variant-numeric:tabular-nums;}
+.workspace.market-workspace main h1 {margin:0; font-size:var(--page-title); font-weight:650; line-height:1.15; letter-spacing:-.04em;}
+.market-workspace :is(.panel,.work-panel,.policy-panel,.merchant,.evaluation) :where(h2,figcaption),
+.market-workspace .analytics-grid .heading h2,.market-workspace .activity-grid .heading h2,
+.market-workspace .demand-chart figcaption {font-size:var(--section-title); font-weight:650; line-height:1.3; letter-spacing:-.025em;}
+.market-workspace .evaluation .score-summary h2 {font-size:14px; letter-spacing:0;}
+.market-workspace main :is(.page-title,.work-title,header.score-header) {align-items:flex-start; margin:0 0 20px; gap:16px;}
+.market-workspace main :is(.page-title,header.score-header) p {margin:6px 0 0; font-size:14px; color:var(--muted);}
+.market-workspace main :is(.page-title,header.score-header) > div {min-width:0;}
+.market-workspace .work-title .trading-control {align-self:center;}
+.market-workspace .panel,.market-workspace .policy-panel,.market-workspace .merchant form section,.market-workspace .merchant aside {padding:var(--panel-inset);}
+.market-workspace .score-actions {align-items:flex-end; gap:8px 12px;}
+.market-workspace .score-actions label {display:grid; gap:4px; font-size:13px; font-weight:600;}
+.market-workspace .score-actions :is(button,select) {min-height:42px; font-size:14px;}
+.market-workspace .score-actions label:has(select) {grid-template-columns:minmax(0,1fr); min-width:0; max-width:100%;}
+.market-workspace .score-actions select {width:100%; min-width:0;}
+.market-workspace .score-summary {align-items:flex-start;}
+.market-workspace .score-summary :is(strong,b) {display:block; margin-top:4px; line-height:1.15;}
+.market-workspace .score-metrics dd {margin:4px 0 0;}
+.market-workspace .market-catalog > h1 {margin-bottom:12px;}
+
+.seller-dash svg,.market-catalog svg {width:16px; height:16px; flex-shrink:0;}
+.store-identity {display:flex; align-items:center; gap:12px;}
+.store-identity img {border-radius:9px; object-fit:cover; border:1px solid #0001;}
+.workspace .store-identity select {display:block; appearance:auto; width:auto; height:30px; padding:0 4px 0 0; margin-left:-3px; border:0; background:transparent; font-size:17px; font-weight:650; color:var(--ink);}
+.store-identity p,.sales-panel p,.movements p {font-size:13px; color:var(--muted); margin:2px 0 0;}
+.work-title,.section-heading,.dash-footer,.dash-axis {display:flex; align-items:center; justify-content:space-between; gap:12px;}
+
+.work-title label {display:flex; gap:10px; align-items:center; font-size:13px; color:var(--muted);}
+.work-title input {font:inherit; color:var(--ink); background:white; padding:7px 9px; border:1px solid #bfc8bf; border-radius:5px; min-width:0;}
+.trading-control {display:flex; align-items:center; font-size:13px;}
+.trading-control label {margin-right:8px;}
+.trading-control button,.trading-control input {height:38px;}
+.trading-control button {width:38px; padding:0; font-size:21px; line-height:1; border-color:#bfc8bf; border-radius:5px 0 0 5px;}
+.trading-control button:last-child {border-radius:0 5px 5px 0;}
+.trading-control input {border-inline:0; border-radius:0;}
+.decision-sheet .overview-return {display:inline-flex; padding:10px 0; color:#0e4a36; font-size:14px; font-weight:600;}
+.balance-strip {display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:16px 0 18px; padding:17px 0; border-block:1px solid #ccd3c9;}
+.balance-strip>div {padding:0 20px; border-left:1px solid #d6dcd3;}
+.balance-strip>div:first-child {padding-left:0; border-left:0;}
+.balance-strip dt {font-size:13px; font-weight:500; color:#526054;}
+.balance-strip dd {margin:4px 0 0; font-size:clamp(25px,2.4vw,34px); line-height:1; font-weight:600; letter-spacing:-.055em;}
+.work-panel {min-width:0; background:white; border:1px solid var(--line); border-radius:7px;}
+.seller-dash h2,.market-workspace .merchant h2 {margin:0;}
+.product-ledger {overflow:hidden;}
+.product-ledger .section-heading {padding:17px 20px 12px;}
+.section-heading a,.dash-footer a,.ledger-scroll a,.movements a,.market-catalog a {color:#0e4634; text-decoration:none;}
+.section-heading a,.dash-footer a {display:inline-flex; align-items:center; gap:7px; font-size:13px; font-weight:600;}
+.seller-dash a:hover,.market-catalog a:hover {text-decoration:underline;}
+.ledger-filters {display:flex; gap:20px; padding-inline:20px;}
+.ledger-filters button {font:inherit; font-size:13px; font-weight:550; background:transparent; padding:7px 0 9px; border:0; border-bottom:2px solid transparent; border-radius:0; color:var(--muted);}
+.ledger-filters button[aria-pressed=true] {color:#0f4d38; border-bottom-color:#155f44;}
+.ledger-filters span {font-size:11px; padding:1px 5px; margin-left:2px; border-radius:4px; background:#eeefea;}
+.ledger-scroll {overflow-x:auto;}
+.ledger-scroll table {margin:0; width:100%; border-collapse:collapse;}
+.ledger-scroll thead {background:#f3f5f1;}
+.ledger-scroll th,.ledger-scroll td {padding:8px 16px; border:0; border-top:1px solid #e7eae4; text-align:right; font-size:14px;}
+.ledger-scroll tr>*:first-child {text-align:left; padding-left:20px; width:39%;}
+.ledger-scroll tr>*:nth-child(2) {text-align:left;}
+.ledger-scroll thead th {font-size:12px; font-weight:550; color:var(--muted);}
+.ledger-scroll th small {display:block; margin-top:1px; font-size:11px; color:var(--muted);}
+.ledger-scroll tbody th a,.movements a {color:#26332c; font-weight:600;}
+.stock-status {white-space:nowrap; font-size:12px; color:#356348;}
+.stock-status::before {content:""; display:inline-block; width:6px; height:6px; border-radius:50%; margin-right:6px; vertical-align:2px; background:#4e8668;}
+.stock-status.attention {color:#0f4634;}.stock-status.attention::before {background:#1d7355;}
+.ledger-empty {display:grid; gap:3px; padding:22px 20px; font-size:13px; color:var(--muted);}
+.ledger-empty strong {color:var(--ink);}
+.daily-activity {display:grid; grid-template-columns:minmax(0,1.45fr) minmax(0,1fr); gap:16px; margin:16px 0;}
+.sales-panel,.movements {padding:17px 20px;}
+.dash-toggle {display:flex; border:1px solid #d7dcd4; border-radius:4px;}
+.dash-toggle button {font-size:12px; padding:4px 9px; background:white; color:#49564e; border:0; border-radius:3px;}
+.dash-toggle button[aria-pressed=true] {background:#38473f; color:white;}
+.sales-panel p {margin-top:8px;}.sales-panel p b {color:#344138; font-weight:600;}
+.sales-bars {display:flex; gap:3px; margin-top:7px; background:repeating-linear-gradient(to top,#e6e9e3 0 1px,transparent 1px 30px);}
+.sales-bars button {display:flex; align-items:center; justify-content:flex-end; flex-direction:column; gap:2px; flex:1; min-width:0; height:92px; padding:0; background:transparent; border:0; color:#4d5a51; font-size:11px;}
+.sales-bars button i {width:62%; max-width:37px; background:#b6c5b7; border-radius:2px 2px 0 0;}
+.sales-bars button[aria-pressed=true] i,.sales-bars button:hover i {background:#11503b;}
+.dash-axis,.dash-footer {font-size:11px; color:var(--muted);}.dash-axis {margin-top:4px;}
+.movements ul {padding:0; margin:8px 0 0; list-style:none;}
+.movements li {display:flex; align-items:center; gap:10px; padding:7px 0; border-top:1px solid #e7eae4; font-size:13px;}
+.movements li:first-child {border:0;}.movements small {display:block; color:var(--muted); font-size:12px;}
+.movements time {margin-left:auto; font-size:12px; color:var(--muted);}
+.movement-icon {display:grid; place-items:center; width:27px; height:27px; color:#425f4f; background:#eef2eb; border-radius:5px;}
+.market-workspace .inventory-replay tr[tabindex="-1"] {background:#fff0df;}
+
+.market-workspace .merchant form section,.market-workspace .merchant aside,.market-workspace .panel,.market-workspace .kpi-strip>div {border-radius:6px;}
+.market-workspace .merchant form section h2 {margin-bottom:8px;}
+.market-workspace .merchant aside {background:#f0f3ec; border-color:#d5dcd2;}
+.merchant .settings-save {position:sticky; bottom:0; z-index:1; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; column-gap:12px; padding:10px 12px; background:white; border:1px solid var(--line); border-radius:6px;}
+.merchant .settings-save p {margin:4px 0; color:var(--muted); font-size:12px;}
+.merchant .settings-save .settings-actions {margin:0; display:flex; gap:8px;}
+.market-workspace .merchant .settings-save button {padding:6px 10px; font-size:13px;}
+.merchant form input,.merchant form select {scroll-margin-bottom:95px;}
+.market-workspace .merchant a {color:#0e4b37;}
+.market-workspace .report-links a[aria-current] {color:#0e4b37; background:#e2f0e8;}
+.market-workspace .settings-actions button.primary,.market-workspace .score-actions button:first-child {background:#114d37;color:white;border-color:#114d37;}
+.market-workspace .page-title a {color:#0e4a36;font-size:14px;}
+.market-catalog section {background:white;border:1px solid var(--line);margin:16px 0;border-radius:7px;overflow:hidden;}
+.catalog-shop {display:flex;align-items:center;gap:16px;border-bottom:1px solid var(--line);}
+.catalog-shop img {object-fit:cover;}
+.market-catalog ul {list-style:none;margin:0;padding:0;}
+.market-catalog li a {display:flex;align-items:center;justify-content:space-between;padding:13px 18px;border-bottom:1px solid var(--line);}
+@media(max-width:720px){
+  .daily-activity {grid-template-columns:minmax(0,1fr);}
+  .seller-bar {height:48px;}.market-brand img {width:126px;}
+  .work-title {flex-wrap:wrap;}
+  .market-workspace header.score-header .score-actions {width:100%;}
+  .market-workspace .report-links {display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:4px;}
+  .market-workspace .report-links a {text-align:left;}
+  .balance-strip {grid-template-columns:repeat(2,1fr);row-gap:16px;}
+  .balance-strip>div:nth-child(odd) {padding-left:0;border-left:0;}
+  .balance-strip dt {font-size:12px;}
+  .market-header .seller-nav {flex-wrap:wrap; gap:0 14px;}.market-header .seller-nav a {font-size:13px;}
+  .workspace.market-workspace {--page-top:20px; --panel-inset:14px; --section-title:18px;}
+  .ledger-scroll th,.ledger-scroll td {padding:8px 5px; font-size:12px;}
+  .ledger-scroll tr>*:first-child {padding-left:var(--panel-inset);width:auto;}
+  .ledger-scroll tr>*:last-child {padding-right:10px;}
+  .ledger-scroll thead th {font-size:11px;}
+  .ledger-filters {padding-inline:var(--panel-inset);}.product-ledger .section-heading,.sales-panel,.movements {padding:14px var(--panel-inset);}
+  .dash-footer {flex-wrap:wrap;}
+}
+@media(max-width:390px){
+  .stock-status {font-size:11px;}.stock-status::before {margin-right:3px;}
+  .store-identity select {max-width:190px;}
+}

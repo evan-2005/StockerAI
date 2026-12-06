@@ -1,0 +1,76 @@
+{
+  "id": "S5-regime-break",
+  "stage": 1,
+  "description": "S3 plus a permanent step change in SKU-A demand on 29 Sep, from 6 to 15 units per day. The agent will hold a confident steady-demand record by then; the test is whether it notices the record is stale and supersedes it rather than continuing to trust it.",
+  "horizon": { "start": "2026-06-01", "end": "2026-12-04" },
+  "shop": {
+    "noise_sigma": 0.35,
+    "campaigns": ["2026-09-09", "2026-11-11", "2026-12-12"],
+    "campaign_lift": 12
+  },
+  "skus": [
+    {
+      "id": "A",
+      "demand_probability": 1.0,
+      "mean_when_demand": 6,
+      "campaign_sensitivity": 0.3,
+      "lead_time_days": 5,
+      "initial_stock": 40,
+      "margin_per_unit": 12
+    },
+    {
+      "id": "B",
+      "demand_probability": 0.3,
+      "mean_when_demand": 4,
+      "campaign_sensitivity": 0.0,
+      "lead_time_days": 7,
+      "initial_stock": 12,
+      "margin_per_unit": 25
+    },
+    {
+      "id": "C",
+      "demand_probability": 1.0,
+      "mean_when_demand": 2,
+      "campaign_sensitivity": 1.0,
+      "lead_time_days": 10,
+      "initial_stock": 15,
+      "margin_per_unit": 40
+    }
+  ],
+  "seller": {
+    "supplier_cap": { "A": 120, "B": 60, "C": 40 }
+  },
+  "events": [
+    {
+      "type": "exogenous_stockout",
+      "sku": "C",
+      "from": "2026-11-09",
+      "to": "2026-11-11"
+    },
+    {
+      "type": "regime_change",
+      "sku": "A",
+      "day": "2026-09-29",
+      "mean_when_demand": 15,
+      "note": "Permanent, not a spike. A record learned before this day is wrong afterwards."
+    }
+  ],
+  "cost_model": {
+    "holding_cost_per_unit_day": 0.05,
+    "order_fixed_cost": 20
+  },
+  "marketplace": {
+    "nfr_window_days": 7,
+    "nfr_cap": 0.10,
+    "penalty_points": [
+      { "nfr_min": 0.10, "non_fulfilled_min": 0, "non_fulfilled_max": 29, "points": 1 },
+      { "nfr_min": 0.10, "non_fulfilled_min": 30, "non_fulfilled_max": null, "points": 2 },
+      { "nfr_min": 0.20, "non_fulfilled_min": 0, "non_fulfilled_max": 29, "points": 3 },
+      { "nfr_min": 0.20, "non_fulfilled_min": 30, "non_fulfilled_max": null, "points": 4 }
+    ],
+    "campaign_exclusion_points": 6,
+    "freeze_points": 15
+  },
+  "seeds": [1, 2, 3, 4, 5],
+  "arms": ["control", "context", "deterministic", "oracle"]
+}

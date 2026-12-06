@@ -1,0 +1,63 @@
+# Can a small Shopee seller afford to restock before 12.12?
+
+**Research judgment, 5 December 2026.** Start with an owner-operated Malaysian shop that buys finished goods, pays its supplier before delivery, and replenishes from its own cash. The owner has a specific decision worth testing. When an item sold out during the last campaign, how many units can she justify buying before the next supplier deadline? The evidence below supports the inventory problem. The frequency of this decision, its cost to Malaysian sellers and their willingness to use an agent still need direct validation. [Seller evidence](#seller-evidence) · [Worked decision](#worked-decision)
+
+## What the judges need to see
+
+| Criterion | What would count as evidence here? |
+|---|---|
+| Problem & Solution Fit | Reconstruct a seller's last campaign order. Show what she could see before ordering, which signal misled her, and whether remembering an earlier in-stock campaign would have changed the order in time. A low-stock alert or spreadsheet may already suffice. |
+| Real-World Value | Name the beneficiary who actually pays the supplier. Show the difference between two feasible orders in units fulfilled, gross margin and the lowest available cash balance. Label illustrative figures separately from measured outcomes. |
+| Autonomous & Adaptive AI | Replay a buying decision with and without the shop's prior campaign record. Show which earlier evidence changed the action, then test whether a simple reorder rule performs as well. This is the most natural of the three build directions for the draft. · [Draft comparison design](design-summary.md#4-how-improvement-is-measured) |
+
+## Seller evidence
+
+### What Malaysian sellers reported
+
+- **One seller plans at the level of a colour and style.** Mohammad Khairul, who runs Hana Hijabshoppe himself, said he checks Shopee Seller Centre almost daily and typically starts preparing four weeks before Ramadan. He uses earlier sales to choose which hijabs to restock and holds some units for the final week. This is one operator’s account, published in a Shopee statement carried by Bernama. [Khairul on preparing for Ramadan, 6 February 2026](https://www.bernama.com/en/news.php?id=2521008)
+- **Buying stock can require financing precisely when unit prices rise.** Sultera, a Shah Alam home-furnishings business that started online, saw stock deplete rapidly during the pandemic. Later, its supplier raised prices by 50% and logistics delays followed. Its founder negotiated a lower unit price and used financing to purchase in bulk. CGC, the financing provider, published the case. It does not identify Sultera’s marketplace. [CGC Malaysia’s Sultera profile, 2022 annual report, p. 85](https://www.cgc.com.my/annual-report-2022/downloads/CGC_MSME%20Success%20Stories.pdf#page=10)
+- **Shipping can compete for the same money.** In Milieu’s September 2024 Malaysian panel, 31% of the 400 seller respondents said they could no longer afford to subsidise shipping. The sample included people already selling online and experienced offline sellers intending to go online. The question measured shipping affordability, so the percentage cannot be used as a stockout or cash-shortfall rate. [Milieu’s seller survey and sample definition](https://mili.eu/rising-costs-and-service-inconsistencies-threaten-malaysias-online-retail-growth/)
+
+### What the platform and existing tools do
+
+- **A paid order and spendable bank cash have different dates.** Shopee Malaysia holds buyer payments under its Guarantee. Section 10.4 lists routes to Seller Balance credit, including buyer acknowledgement, within three days after delivery under the stated logistics conditions, or guarantee/return-period expiry. A bank transfer can then take up to two business days. Fees and eligible refunds also affect the proceeds. [Shopee Malaysia Terms of Service, §§10.2, 10.4 and 12.2](https://help.shopee.com.my/portal/4/article/77215-Terms-of-Service)
+- **Sellers already have reorder signals.** Shopee’s Malaysian 11.11 training material shows seven- and 30-day sales, a seller-set minimum stock threshold and low-stock alerts. Its 9.9 guide asks sellers to consider supplier lead time, safety stock and campaign demand when choosing a restock quantity. These guides document the workflow at publication. [Shopee Malaysia 11.11 inventory guide, pp. 11–13](https://cdngarenanow-a.akamaihd.net/shopee/seller/seller_cms/a05b0f44701c295d30afe447f3645f07/%5BMY%5D%2011.11%20Pre-Hype%20Booklet.pdf#page=13) · [Shopee Malaysia 9.9 preparation guide, p. 12](https://cdngarenanow-a.akamaihd.net/shopee/seller/help/my/032d25217c0de58e39cb1b2619c0e704/MY%209.9%20Campaign%20Preparation%20Education%20Deck.pdf#page=14)
+- **A small retailer can already connect stock across channels.** In EasyStore’s customer interview, Malaysian fashion retailer Darasara describes switching between platforms manually. EasyStore reports that Darasara connected its physical shop and Shopee and subsequently held less stock. This vendor-selected case establishes a practical alternative for inventory visibility. [EasyStore’s Darasara interview](https://blog.easystore.co/en-my/darasara-growth-multichannel-success)
+
+- **Why an unavailable day matters.** Conlon and Mortimer tracked product availability every four hours in vending machines. Accounting for unavailable products changed their estimates of demand and the profitability impact of stockouts. The mechanism carries over to a closed listing. The size of the effect on Shopee requires seller data, including whether buyers substitute another item from the same shop. [Original demand-estimation study](https://www.aeaweb.org/articles?id=10.1257/mic.5.4.1)
+
+**Product hypothesis.** If a supplier requires payment before the next marketplace transfer, a popular SKU can merit a restock that the shop cannot fund today. A seller-facing recommendation could show which units can arrive before demand peaks and how much cleared cash would remain after ordering. The evidence above supports each mechanism separately. How often they coincide for one small Shopee seller, how much margin is at stake, and whether a recommendation improves the decision remain open. [Seller’s seasonal planning account](https://www.bernama.com/en/news.php?id=2521008) · [CGC’s financed bulk purchase](https://www.cgc.com.my/annual-report-2022/downloads/CGC_MSME%20Success%20Stories.pdf#page=10) · [Shopee Malaysia’s payout terms](https://help.shopee.com.my/portal/4/article/77215-Terms-of-Service)
+
+## The hypothetical shop
+
+Mira runs **Meja Kecil**, a fictional Malaysian Shopee desk-accessories shop. She buys finished products from a wholesaler, packs orders herself and also decides which supplier invoices to pay. These invented details give one person responsibility for both shelf availability and the bank balance. A dropshipper whose supplier owns the stock or a larger merchant with a purchasing team would face a different decision. [Scenario roles and inputs](../scenarios/README.md#the-three-demo-skus)
+
+| Product assigned to existing SKU | What Mira sees in the shop | Scenario assumption |
+|---|---|---|
+| A · Cable-clip pack | Sells regularly. Mira needs cash to keep this staple available while preparing for a campaign. | Average six units a day outside campaigns, five-day lead time. [SKU A](../scenarios/S3-campaign-transfer.json) |
+| B · Monitor riser | Some days nobody buys one even when it is available. A zero on those days is informative. | Demand on 30% of days, four units on average on those days, seven-day lead time. [SKU B](../scenarios/S3-campaign-transfer.json) |
+| C · Desk setup gift set | A November stockout hid campaign demand. Mira can use an earlier in-stock campaign as evidence, while retaining uncertainty about December. | Two units a day on average outside campaigns, ten-day lead time, 40-unit supplier cap, RM40 gross margin per unit. [SKU C and November event](../scenarios/S3-campaign-transfer.json) |
+
+## Worked decision
+
+**2 December, before the last order that can arrive for 12.12.** Assume delivery at opening on the tenth calendar day, eight gift sets expected to remain on campaign morning before the delivery, RM900 in the bank, and RM400 needed for another bill before the next payout. Assume each gift set costs RM30 upfront and sells for RM70. Each nonzero order costs RM20 to place. Sale proceeds settle after the bill falls due. These cash figures, product names and payment dates are fictional. The lead time, order fee, margin and supplier cap come from S3. [S3 inputs](../scenarios/S3-campaign-transfer.json) · [Current scope of the cash model](../scenarios/README.md#deferred-to-stage-2)
+
+Mira can order at most **16 gift sets** today while covering the bill, because (RM900 − RM400 − RM20) ÷ RM30 = 16. Use 24 units of campaign demand for the worked comparison, consistent with the scenario mean. Mira sees past observations and an estimate when she orders. Only the evaluator gets to see how many people would actually have bought. [Scenario assumptions and observation boundary](../scenarios/README.md)
+
+| Choice on 2 Dec | Supplier payment incl. fee | Bank cash after bill, before payout | Campaign units fulfilled / 24 | Campaign gross margin less this order fee¹ |
+|---|---:|---:|---:|---:|
+| Wait | RM0 | RM500 | 8 | RM320 |
+| Buy 8 | RM260 | RM240 | 16 | RM620 |
+| Buy 16 | RM500 | RM0 | 24 | RM940 |
+
+¹ Derived from the assumptions immediately above. Units fulfilled are the smaller of demand and available units. The last column is units fulfilled × RM40 less the order fee. It excludes marketplace fees, returns, holding costs and overhead. The opening eight units were paid for previously. Their cost is included in unit margin. [Scenario cost definitions](../scenarios/README.md#cost-model)
+
+**What the extra eight units buy.** At 24 units of demand, buying 16 instead of eight gives Mira RM320 more gross margin and leaves her with RM240 less available cash before payout. At just 12 units of demand, both orders fulfil 12 and yield RM460 after the order fee. The larger order leaves 12 sets on the shelf versus four, with an extra RM240 tied up. If the bill rises above RM400, buying 16 can leave Mira short. A useful recommendation would put that tradeoff in front of her before she commits. [Worked inputs](#worked-decision)
+
+**4 December is a different decision.** An order for C placed then arrives on 14 December. Mira can check counted stock and inbound orders and limit the listing to what she can fulfil for 12.12. The existing scenario ends on 4 December, so it can demonstrate a recommendation. The table is a separate hand calculation. Scoring actual 12.12 fulfilment or cash would require a run through the campaign and settlement. [S3 dates and lead time](../scenarios/S3-campaign-transfer.json)
+
+## What would establish value?
+
+1. **Ask a seller to reconstruct one order before pitching the agent.** “For your last promotion, when did you have to pay, how did you pick the quantity, and what did you do when sales history included a sold-out day?” Ask for a redacted listing history, supplier order and payout date. Check whether cash, supplier capacity or demand uncertainty actually changed the quantity. An owner who already made the same decision in minutes with a spreadsheet is valuable contrary evidence. [Evidence gaps in the draft](design-summary.md#8-evidence-and-limits)
+2. **Measure the incremental value of remembering.** Replay identical demand and supplier terms for the spreadsheet-style rule, the agent using recent history, and the agent with its earlier campaign record. Give each the same observable inputs and constraints. Report units fulfilled, lost margin, order and holding costs, and cancellations across the steady, campaign and regime-change scenarios. The forced November stockout happens under every policy, so no arm earns credit for preventing it. Show a tie or loss if the simple rule achieves it. [Comparison design](design-summary.md#4-how-improvement-is-measured) · [Scenario suite](../scenarios/README.md#scenarios)
+3. **Make a cash claim only when cash has been measured.** Stage 1 records margins and inventory costs and defers the seller budget cap. To test affordability, the minimum additional evidence is dated opening cash, supplier payments, committed bills and spendable payouts for every policy. Compare minimum cash balance and bills missed alongside units fulfilled. Until then, the defensible pitch is that the demo tests restock decisions and the worked example illustrates their cash consequences. [Stage 1 scope](../scenarios/README.md#deferred-to-stage-2) · [Worked decision](#worked-decision)

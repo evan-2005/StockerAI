@@ -1,0 +1,10 @@
+.DS_Store
+.venv/
+__pycache__/
+.env
+node_modules/
+dist/
+runs/stock-review.sqlite3
+runs/local/
+.env
+.scratch/

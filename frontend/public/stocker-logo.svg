@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 48">
+  <g fill="none" stroke="#166a4c" stroke-width="2.6" stroke-linejoin="round">
+    <rect x="2" y="6" width="36" height="36" rx="8" fill="#166a4c"/>
+    <path d="m8 16 12-7 12 7v12l-12 7-12-7z M8 16l12 7 12-7 M20 23v12 M14 12.5l12 7" stroke="white"/>
+  </g>
+  <text x="48" y="34" font-family="Segoe UI, Arial, sans-serif" font-size="28" font-weight="700" fill="#166a4c">Stocker</text>
+</svg>

@@ -1,0 +1,28 @@
+{
+  "source": "fixture",
+  "scenario_id": "S3-campaign-transfer",
+  "sku": "C",
+  "date": "2026-12-02",
+  "decisions": [
+    {"seed": 1, "arm": "control", "orderQty": 8, "available_records": [], "cited_records": []},
+    {"seed": 1, "arm": "context", "orderQty": 16, "available_records": [{"id": "C-campaign-lift", "version": 1, "claim": "The 9.9 campaign was in stock. The 11.11 stockout leaves campaign demand unknown."},{"id": "C-supplier-cap", "version": 1, "claim": "The seller confirmed a limit of 40 gift sets per restock."}], "cited_records": [{"id": "C-campaign-lift", "version": 1}]},
+    {"seed": 1, "arm": "deterministic", "orderQty": 10, "available_records": [], "cited_records": []},
+    {"seed": 1, "arm": "oracle", "orderQty": 20, "available_records": [], "cited_records": []},
+    {"seed": 2, "arm": "control", "orderQty": 12, "available_records": [], "cited_records": []},
+    {"seed": 2, "arm": "context", "orderQty": 12, "available_records": [{"id": "C-campaign-lift", "version": 2, "claim": "A revised reading of the in-stock 9.9 campaign supports a smaller lift."},{"id": "C-supplier-cap", "version": 1, "claim": "The seller confirmed a limit of 40 gift sets per restock."}], "cited_records": [{"id": "C-supplier-cap", "version": 1}]},
+    {"seed": 2, "arm": "deterministic", "orderQty": 10, "available_records": [], "cited_records": []},
+    {"seed": 2, "arm": "oracle", "orderQty": 18, "available_records": [], "cited_records": []},
+    {"seed": 3, "arm": "control", "orderQty": 0, "available_records": [], "cited_records": []},
+    {"seed": 3, "arm": "context", "orderQty": 0, "available_records": [{"id": "C-campaign-lift", "version": 1, "claim": "The 9.9 campaign was in stock. The 11.11 stockout leaves campaign demand unknown."},{"id": "C-supplier-cap", "version": 1, "claim": "The seller confirmed a limit of 40 gift sets per restock."}], "cited_records": []},
+    {"seed": 3, "arm": "deterministic", "orderQty": 0, "available_records": [], "cited_records": []},
+    {"seed": 3, "arm": "oracle", "orderQty": 0, "available_records": [], "cited_records": []},
+    {"seed": 4, "arm": "control", "orderQty": 14, "available_records": [], "cited_records": []},
+    {"seed": 4, "arm": "context", "orderQty": 10, "available_records": [{"id": "C-campaign-lift", "version": 1, "claim": "The 9.9 campaign was in stock. The 11.11 stockout leaves campaign demand unknown."},{"id": "C-supplier-cap", "version": 1, "claim": "The seller confirmed a limit of 40 gift sets per restock."}], "cited_records": [{"id": "C-campaign-lift", "version": 1}]},
+    {"seed": 4, "arm": "deterministic", "orderQty": 11, "available_records": [], "cited_records": []},
+    {"seed": 4, "arm": "oracle", "orderQty": 14, "available_records": [], "cited_records": []},
+    {"seed": 5, "arm": "control", "orderQty": 6, "available_records": [], "cited_records": []},
+    {"seed": 5, "arm": "context", "orderQty": 12, "available_records": [{"id": "C-campaign-lift", "version": 1, "claim": "The 9.9 campaign was in stock. The 11.11 stockout leaves campaign demand unknown."},{"id": "C-supplier-cap", "version": 1, "claim": "The seller confirmed a limit of 40 gift sets per restock."}], "cited_records": [{"id": "C-campaign-lift", "version": 1}]},
+    {"seed": 5, "arm": "deterministic", "orderQty": 9, "available_records": [], "cited_records": []},
+    {"seed": 5, "arm": "oracle", "orderQty": 15, "available_records": [], "cited_records": []}
+  ]
+}

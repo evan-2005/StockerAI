@@ -1,0 +1,104 @@
+{
+  "scenario": "S3-campaign-transfer",
+  "seeds": [
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "model": "gpt-5-mini-2025-08-07",
+  "delivery_timing": "next-day",
+  "service_tier": "default",
+  "reasoning_effort": "minimal",
+  "pricing_source": "https://developers.openai.com/api/docs/models/gpt-5-mini",
+  "seeds_2_to_5_budget_usd": 10,
+  "new_estimated_usd": "8.75403975",
+  "all_estimated_usd": "11.01146825",
+  "bundle_sha256": "4717118d1c9a651815ee282a6c504b578d5f3725657f7154a6b21c61d8e6e2c6",
+  "usage": [
+    {
+      "seed": 1,
+      "attempts": 1432,
+      "completed_proposals": 1432,
+      "responses_with_id": 1432,
+      "input_tokens": 8522962,
+      "cached_input_tokens": 0,
+      "output_tokens": 63344,
+      "estimated_usd": "2.2574285",
+      "unsettled_reservations_usd": "0",
+      "phases": {
+        "review": 1122,
+        "seller_answer": 11,
+        "supplier_response": 299
+      }
+    },
+    {
+      "seed": 2,
+      "attempts": 1409,
+      "completed_proposals": 1409,
+      "responses_with_id": 1409,
+      "input_tokens": 8301950,
+      "cached_input_tokens": 0,
+      "output_tokens": 62169,
+      "estimated_usd": "2.1998255",
+      "unsettled_reservations_usd": "0",
+      "phases": {
+        "demand_revision": 1,
+        "review": 1122,
+        "seller_answer": 9,
+        "supplier_response": 277
+      }
+    },
+    {
+      "seed": 3,
+      "attempts": 1412,
+      "completed_proposals": 1410,
+      "responses_with_id": 1410,
+      "input_tokens": 8086830,
+      "cached_input_tokens": 0,
+      "output_tokens": 64216,
+      "estimated_usd": "2.1501395",
+      "unsettled_reservations_usd": "0.208192",
+      "phases": {
+        "demand_revision": 2,
+        "review": 1122,
+        "seller_answer": 10,
+        "supplier_response": 276
+      }
+    },
+    {
+      "seed": 4,
+      "attempts": 1247,
+      "completed_proposals": 1247,
+      "responses_with_id": 1247,
+      "input_tokens": 6232546,
+      "cached_input_tokens": 0,
+      "output_tokens": 57044,
+      "estimated_usd": "1.6722245",
+      "unsettled_reservations_usd": "0",
+      "phases": {
+        "review": 1122,
+        "seller_answer": 9,
+        "supplier_response": 116
+      }
+    },
+    {
+      "seed": 5,
+      "attempts": 1593,
+      "completed_proposals": 1593,
+      "responses_with_id": 1593,
+      "input_tokens": 10327689,
+      "cached_input_tokens": 0,
+      "output_tokens": 74964,
+      "estimated_usd": "2.73185025",
+      "unsettled_reservations_usd": "0",
+      "phases": {
+        "demand_revision": 37,
+        "review": 1122,
+        "seller_answer": 8,
+        "supplier_response": 426
+      }
+    }
+  ]
+}
