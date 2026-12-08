@@ -1,6 +1,6 @@
 # Stocker simulator scenarios
 
-[Open the public simulator](https://stockerai-demo.lovableopossum5.chatgpt.site/#/inventory/replay). Select a seller and replay seed, choose a decision policy, then use Next day or drag the timeline. Finish run shows the final scoreboard. Reset rewinds the same run to its first completed trading day. Monetary values in the UI are rounded to whole ringgit.
+[Open the public simulator](https://claude.ai/artifact/RJwsB6op3qkR5xhZAoSbYJ), choose **Inventory**, then select a product. Select a seller and replay seed, choose a decision policy, then use Next day or drag the timeline. Finish run shows the final scoreboard. Reset rewinds the same run to its first completed trading day. Monetary values in the UI are rounded to whole ringgit.
 
 ## Daily CSV exports
 
@@ -88,7 +88,7 @@ Use a server-side adapter for credentialed inference. Keep credentials out of th
 
 ### Hosted model page
 
-[Open the model simulator](https://stockerai-demo.lovableopossum5.chatgpt.site/#/model). This URL works before and after connection. To enable it, edit `frontend/public/model-config.json` and publish the updated frontend. The browser loads the file at runtime. Set either or both fields.
+Open `#/model` on your own deployment of the frontend; the public simulator cannot call a model. To enable it, edit `frontend/public/model-config.json` and publish the updated frontend. The browser loads the file at runtime. Set either or both fields.
 
 | Field | Value |
 |---|---|

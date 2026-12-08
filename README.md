@@ -1,6 +1,6 @@
 # Stocker
 
-[Open the Stocker inventory simulator](https://stockerai-demo.lovableopossum5.chatgpt.site) or read the [seller scenarios and policy integration guide](scenarios/SELLER-SIMULATOR.md).
+[Open the Stocker inventory simulator](https://claude.ai/artifact/RJwsB6op3qkR5xhZAoSbYJ) or read the [seller scenarios and policy integration guide](scenarios/SELLER-SIMULATOR.md).
 
 ## Next-day delivery demo
 
