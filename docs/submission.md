@@ -6,7 +6,7 @@ AI restock agent that keeps small Shopee sellers in stock through 11.11 sales
 
 ## Work link
 
-https://claude.ai/artifact/RJwsB6op3qkR5xhZAoSbYJ
+https://stockerai.vercel.app
 
 ## Project description
 
@@ -57,4 +57,4 @@ The public link runs on saved results. Live model calls need the backend and an 
 ### Links
 
 - **Repo:** https://github.com/evan-2005/StockerAI
-- **Live app:** https://claude.ai/artifact/RJwsB6op3qkR5xhZAoSbYJ
+- **Live app:** https://stockerai.vercel.app

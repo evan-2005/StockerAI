@@ -1,6 +1,6 @@
 # Stocker simulator scenarios
 
-[Open the public simulator](https://claude.ai/artifact/RJwsB6op3qkR5xhZAoSbYJ), choose **Inventory**, then select a product. Select a seller and replay seed, choose a decision policy, then use Next day or drag the timeline. Finish run shows the final scoreboard. Reset rewinds the same run to its first completed trading day. Monetary values in the UI are rounded to whole ringgit.
+[Open the public simulator](https://stockerai.vercel.app/#/inventory/replay). Select a seller and replay seed, choose a decision policy, then use Next day or drag the timeline. Finish run shows the final scoreboard. Reset rewinds the same run to its first completed trading day. Monetary values in the UI are rounded to whole ringgit.
 
 ## Daily CSV exports
 
